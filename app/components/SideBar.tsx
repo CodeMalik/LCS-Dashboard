@@ -18,10 +18,10 @@ export default function Sidebar() {
 
             <nav className="flex flex-col gap-1 text-sm">
                 <Button variant="ghost" className="justify-start">Overview</Button>
-                <Button variant="ghost" className="justify-start">Analytics</Button>
-                <Button variant="ghost" className="justify-start">Products</Button>
-                <Button variant="ghost" className="justify-start">Orders</Button>
-                <Button variant="ghost" className="justify-start">Customers</Button>
+                <Button variant="ghost" className="justify-start">Website Metadata's</Button>
+                <Button variant="ghost" className="justify-start">Main Website</Button>
+                <Button variant="ghost" className="justify-start">Locations</Button>
+                <Button variant="ghost" className="justify-start">Admins</Button>
             </nav>
 
             <div className="mt-6">

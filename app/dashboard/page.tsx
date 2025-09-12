@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import React from "react";
-import { SalesChart, Activities, StatsCard, TopBar, SideBar } from "@/app/components";
+import { SalesChart, Activities, StatsCard, SideBar } from "@/app/components";
 import ChartWrapper from "@/app/components/wrappers/ChartWrapper";
 
 export default function DashboardPage() {
@@ -54,7 +54,6 @@ export default function DashboardPage() {
 
               {/* Main Content Area */}
               <div className="col-span-12 lg:col-span-9 flex flex-col gap-6">
-                <TopBar />
 
                 {/* Stats Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
