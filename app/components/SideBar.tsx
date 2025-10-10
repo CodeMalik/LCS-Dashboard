@@ -22,7 +22,11 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export default function Sidebar() {
+interface SidebarProps {
+  onHomeClick: () => void;
+}
+
+export default function Sidebar({ onHomeClick }: SidebarProps) {
   const [showInput, setShowInput] = useState(false);
   const [location, setLocation] = useState("");
 
@@ -65,7 +69,7 @@ export default function Sidebar() {
           {/* Main dropdown */}
           <DropdownMenuContent align="start" className="w-48">
             {/* Home */}
-            <DropdownMenuItem onClick={() => console.log("Home clicked")}>
+            <DropdownMenuItem onClick={onHomeClick}>
               Home
             </DropdownMenuItem>
 
