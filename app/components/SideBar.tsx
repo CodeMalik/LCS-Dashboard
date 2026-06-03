@@ -24,9 +24,11 @@ import {
 
 interface SidebarProps {
   onHomeClick: () => void;
+  onServicesClick: () => void; // Add this new prop
+  onBlogsClick: () => void;
 }
 
-export default function Sidebar({ onHomeClick }: SidebarProps) {
+export default function Sidebar({ onHomeClick, onServicesClick, onBlogsClick }: SidebarProps) {
   const [showInput, setShowInput] = useState(false);
   const [location, setLocation] = useState("");
 
@@ -38,7 +40,7 @@ export default function Sidebar({ onHomeClick }: SidebarProps) {
   };
 
   return (
-    <aside className="w-72 bg-white h-screen p-4 rounded-2xl">
+    <aside className="w-full bg-white sticky top-6 h-fit max-h-[calc(100vh-48px)] overflow-y-auto p-6 rounded-2xl shadow-sm border border-slate-100/80 flex flex-col">
       <div className="flex items-center gap-3 mb-6">
         <Avatar>
           <div className="bg-gradient-to-tr from-purple-500 to-blue-400 w-10 h-10 rounded-full flex items-center justify-center text-white">
@@ -56,7 +58,7 @@ export default function Sidebar({ onHomeClick }: SidebarProps) {
           Overview
         </Button>
         <Button variant="ghost" className="justify-start">
-          Website Metadata's
+          Website Metadata&apos;s
         </Button>
         <DropdownMenu>
           {/* Main button */}
@@ -75,16 +77,13 @@ export default function Sidebar({ onHomeClick }: SidebarProps) {
 
             {/* Services with nested submenu */}
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Services</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem onClick={() => console.log("Alt clicked")}>
-                  Alt
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => console.log("Return clicked")}>
-                  Return
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
+              <DropdownMenuItem onClick={onServicesClick} >Services</DropdownMenuItem>
+             </DropdownMenuSub>
+
+            {/* Blogs */}
+            <DropdownMenuItem onClick={onBlogsClick}>
+              Blogs
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 

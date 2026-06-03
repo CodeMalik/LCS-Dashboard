@@ -123,5 +123,5 @@
 
 
 body {
-    background-color: lightgray !important;
+    background-color: oklch(0.98 0.003 247) !important;
 }

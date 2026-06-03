@@ -6,11 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import React, { useState } from "react";
 import { SalesChart, Activities, StatsCard, SideBar } from "@/app/components";
 import ChartWrapper from "@/app/components/wrappers/ChartWrapper";
-import Home from "@/components/Home";
+import Home from "@/components/home/index";
+import HomeServices from "@/components/homeservices/index"; // Import the services component
+import Blogs from "@/components/blogs"; // Import the blogs component
 
 export default function DashboardPage() {
   const { user, signOut } = useAuth();
-  const [showHome, setShowHome] = useState(false);
+  const [activeComponent, setActiveComponent] = useState<'dashboard' | 'home' | 'services' | 'blogs'>('dashboard');
 
   const handleSignOut = async () => {
     try {
@@ -21,16 +23,53 @@ export default function DashboardPage() {
   };
 
   const handleHomeClick = () => {
-    setShowHome(true);
+    setActiveComponent('home');
+  };
+
+  const handleServicesClick = () => {
+    setActiveComponent('services');
+  };
+
+  const handleBlogsClick = () => {
+    setActiveComponent('blogs');
   };
 
   const handleBackToDashboard = () => {
-    setShowHome(false);
+    setActiveComponent('dashboard');
   };
+
+  // Determine which component to show and what title to display
+  const getActiveComponent = () => {
+    switch (activeComponent) {
+      case 'home':
+        return {
+          component: <Home />,
+          title: 'Home Content Manager'
+        };
+      case 'services':
+        return {
+          component: <HomeServices />,
+          title: 'Services Content Manager'
+        };
+      case 'blogs':
+        return {
+          component: <Blogs />,
+          title: 'Blogs Content Manager'
+        };
+      default:
+        return {
+          component: null,
+          title: 'Firebase Data Management'
+        };
+    }
+  };
+
+  const { component: activeComp, title } = getActiveComponent();
+  const showContentManager = activeComponent !== 'dashboard';
 
   return (
     <ProtectedRoute requireSuperadmin={true}>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-slate-50/30">
         {/* Navbar — Full Width */}
         <nav className="bg-white shadow-sm">
           <div className="px-4 sm:px-6 lg:px-8">
@@ -61,19 +100,23 @@ export default function DashboardPage() {
             <div className="grid grid-cols-12 gap-6">
               {/* Sidebar */}
               <div className="col-span-12 lg:col-span-3">
-                <SideBar onHomeClick={handleHomeClick} />
+                <SideBar 
+                  onHomeClick={handleHomeClick} 
+                  onServicesClick={handleServicesClick} 
+                  onBlogsClick={handleBlogsClick}
+                />
               </div>
 
               {/* Main Content Area */}
               <div className="col-span-12 lg:col-span-9 flex flex-col gap-6">
-                {/* Stats Cards */}
+                {/* Stats Cards - Always show */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <StatsCard title="Revenue" value="$21,456" delta="+8.3%" />
                   <StatsCard title="Orders" value="1,024" delta="+2.1%" />
                   <StatsCard title="Customers" value="3,215" delta="+0.7%" />
                 </div>
 
-                {/* Charts & Activities */}
+                {/* Charts & Activities - Always show */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <ChartWrapper />
                   <div className="flex flex-col gap-4">
@@ -82,14 +125,14 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Firebase Data Management Card - Shows Home component when activated */}
+                {/* Content Manager Card - Shows Home or Services component when activated */}
                 <div>
                   <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
                       <CardTitle>
-                        {showHome ? 'Website Content Manager' : 'Firebase Data Management'}
+                        {title}
                       </CardTitle>
-                      {showHome && (
+                      {showContentManager && (
                         <button
                           onClick={handleBackToDashboard}
                           className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded-md text-sm font-medium transition-colors"
@@ -98,20 +141,34 @@ export default function DashboardPage() {
                         </button>
                       )}
                     </CardHeader>
-                    <CardContent className={showHome ? "p-0" : "p-6"}>
-                      {showHome ? (
-                        <div className="max-h-[600px] overflow-y-auto">
-                          <Home />
+                    <CardContent className="p-6">
+                      {showContentManager ? (
+                        <div className="w-full">
+                          {activeComp}
                         </div>
                       ) : (
                         <div className="text-center py-8 text-gray-500">
-                          <p className="mb-4">Click "Home" in the sidebar to manage your Firebase website content</p>
-                          <button
-                            onClick={handleHomeClick}
-                            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
-                          >
-                            Open Website Manager
-                          </button>
+                          <p className="mb-4">Click &quot;Home&quot;, &quot;Services&quot;, or &quot;Blogs&quot; in the sidebar to manage your Firebase website content</p>
+                          <div className="flex gap-4 justify-center">
+                            <button
+                              onClick={handleHomeClick}
+                              className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors cursor-pointer"
+                            >
+                              Open Home Manager
+                            </button>
+                            <button
+                              onClick={handleServicesClick}
+                              className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors cursor-pointer"
+                            >
+                              Open Services Manager
+                            </button>
+                            <button
+                              onClick={handleBlogsClick}
+                              className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors cursor-pointer"
+                            >
+                              Open Blogs Manager
+                            </button>
+                          </div>
                         </div>
                       )}
                     </CardContent>
